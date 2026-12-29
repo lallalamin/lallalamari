@@ -1,9 +1,5 @@
-import styles from "./Home.module.css";
+import Hero from "../../components/hero/Hero";
 
 export default function Home() {
-  return (
-    <main className={styles.container}>
-      <h1>Welcome to my portfolio!</h1>
-    </main>
-  );
+  return <Hero />;
 }

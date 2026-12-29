@@ -1,7 +1,3 @@
 export default function Art() {
-  return (
-    <main>
-      <h1>Art</h1>
-    </main>
-  );
+  return <h1>Art</h1>;
 }

@@ -1,0 +1,17 @@
+﻿:root {
+  --ink: #6f2435;
+  --sky: #d8eef8;
+  --paper: #fffdf8;
+  --blue: #6b96d7;
+  --flower: #9a9af8;
+  --font-body: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --small: 0.875rem;
+  --body: 1rem;
+  --title: clamp(1.625rem, 1.375rem + 1vw, 2.25rem);
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: clamp(1.25rem, 3vw, 2rem);
+  --space-lg: clamp(2rem, 5vw, 4rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --content-width: min(75rem, 100% - 2 * var(--gutter));
+}

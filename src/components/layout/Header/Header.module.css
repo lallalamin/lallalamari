@@ -1,0 +1,118 @@
+﻿.header {
+  background: var(--sky);
+}
+
+.topBar {
+  width: var(--content-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-bottom: var(--space-xs);
+}
+
+.logoLink {
+  width: clamp(4.5rem, 10vw, 6.25rem);
+  max-width: 100%;
+}
+
+.nav {
+  grid-area: 2 / 1 / auto / -1;
+}
+
+.navList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  padding: 0;
+  margin: 0;
+}
+
+.navLink, .contactButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  color: inherit;
+}
+
+.navLink {
+  font-size: clamp(var(--small), 3.8vw, var(--body));
+}
+
+.navLink:hover, .activeLink {
+  background: var(--paper);
+}
+
+.activeFlower {
+  color: var(--flower);
+  font-size: 1.15em;
+}
+
+.contactButton {
+  background: var(--paper);
+  border: 2px solid var(--blue);
+  padding-inline: var(--space-sm);
+  gap: var(--space-xs);
+}
+
+.contactButton:hover {
+  border-color: currentColor;
+}
+
+.patternStrip {
+  background-color: var(--paper);
+  background-repeat: repeat-x;
+  background-size: 100% auto;
+  aspect-ratio: 1944 / 400;
+}
+
+@media (min-width: 32rem) {
+  .navList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--space-xs);
+  }
+}
+
+@media (min-width: 40rem) {
+  .patternStrip {
+    background-size: 50% auto;
+    aspect-ratio: 3888 / 400;
+  }
+}
+
+@media (min-width: 56rem) {
+  .topBar {
+    grid-template-columns: auto 1fr auto;
+    padding-bottom: 0;
+  }
+
+  .nav {
+    grid-area: auto;
+  }
+
+  .navLink {
+    padding-inline: 0.75rem;
+  }
+
+  .patternStrip {
+    background-size: calc(100% / 3) auto;
+    aspect-ratio: 5832 / 400;
+  }
+}
+
+@media (min-width: 80rem) {
+  .patternStrip {
+    background-size: 25% auto;
+    aspect-ratio: 7776 / 400;
+  }
+}

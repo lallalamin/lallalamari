@@ -1,0 +1,385 @@
+
+/* =========================
+   HERO LAYOUT
+========================= */
+
+.portfolio-hero {
+  --hero-burgundy: #84283f;
+  --hero-blue: #4385b3;
+  --hero-green: #64834b;
+
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 80px)
+    clamp(24px, 7vw, 110px);
+
+  box-sizing: border-box;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero-greeting {
+  margin: 0;
+  font-size: clamp(32px, 4.5vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  color: var(--hero-burgundy);
+}
+
+.hero-name {
+  margin: 0;
+  font-size: clamp(88px, 12vw, 190px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.075em;
+}
+
+.hero-role {
+  margin: 20px 0 0;
+  color: var(--hero-blue);
+  font-family: monospace;
+  font-size: clamp(11px, 1.1vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* =========================
+   SPOTLIGHT TEXT
+========================= */
+
+.spotlight-text {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-radius: 0.39em;
+
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  cursor: default;
+}
+
+.spotlight-outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--hero-burgundy);
+}
+
+.spotlight-filled {
+  position: absolute;
+  inset: 0;
+  color: var(--hero-burgundy);
+  pointer-events: none;
+
+  clip-path: circle(
+    var(--spot-radius)
+    at var(--spot-x) var(--spot-y)
+  );
+}
+
+.spotlight-glow,
+.spotlight-ring {
+  position: absolute;
+  left: var(--spot-x);
+  top: var(--spot-y);
+
+  width: calc(var(--spot-radius) * 2);
+  height: calc(var(--spot-radius) * 2);
+
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.spotlight-glow {
+  z-index: -1;
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    #f3c9e7,
+    #c4b5f5 55%,
+    #a9c8f5 100%
+  );
+
+  opacity: 0.75;
+
+  box-shadow:
+    0 0 25px #d8b9ed,
+    0 0 50px #c6c4f5;
+}
+
+.spotlight-ring {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-sizing: border-box;
+}
+
+/* =========================
+   CODE INTRODUCTION
+========================= */
+
+.code-introduction {
+  margin: 24px 0;
+  padding: 0;
+  min-height: 8.25em;
+
+  background: transparent;
+  border: none;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(12px, 1.3vw, 17px);
+  line-height: 1.65;
+  white-space: pre;
+}
+
+.code-default {
+  color: var(--hero-burgundy);
+}
+
+.code-keyword,
+.code-boolean,
+.code-prompt {
+  color: var(--hero-blue);
+}
+
+.code-string {
+  color: var(--hero-green);
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: middle;
+  background: var(--hero-blue);
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-primary,
+.hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 12px 22px;
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.hero-primary {
+  background: var(--hero-burgundy);
+  border: 1px solid var(--hero-burgundy);
+  color: white;
+}
+
+.hero-secondary {
+  background: transparent;
+  border: 1px solid var(--hero-blue);
+  color: var(--hero-burgundy);
+}
+
+.hero-primary:hover,
+.hero-secondary:hover {
+  transform: translateY(-3px);
+}
+
+.hero-secondary:hover {
+  background: #eaf5fc;
+}
+
+.hero-actions a:focus-visible {
+  outline: 2px solid var(--hero-blue);
+  outline-offset: 4px;
+}
+
+/* =========================
+   ASCII PORTRAIT
+========================= */
+
+.hero-portrait {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.ascii-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.ascii-stage {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.ascii-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(177, 165, 245, 0.65) 0%,
+    rgba(213, 177, 237, 0.45) 30%,
+    rgba(172, 207, 248, 0.25) 55%,
+    rgba(172, 207, 248, 0) 75%
+  );
+
+  filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ascii-portrait canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: transparent;
+  touch-action: pan-y;
+  z-index: 1;
+}
+
+.ascii-caption {
+  display: table;
+  margin: 12px auto 0;
+  padding: 6px 14px;
+
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #84283f;
+
+  background: #f4edf8;
+  border-radius: 999px;
+
+  transition: background-color 200ms ease;
+}
+
+.ascii-portrait:hover .ascii-caption {
+  background: #e9def5;
+}
+
+@media (max-width: 768px) {
+  .ascii-portrait {
+    max-width: 340px;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+  .portfolio-hero {
+    gap: 24px;
+    padding: 40px 32px;
+  }
+
+  .hero-name {
+    font-size: clamp(80px, 13vw, 140px);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .portfolio-hero {
+    grid-template-columns: 1fr;
+    padding: 40px 24px;
+    gap: 32px;
+  }
+
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-greeting {
+    font-size: 40px;
+  }
+
+  .hero-name {
+    font-size: clamp(90px, 24vw, 150px);
+  }
+
+  .hero-role {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .code-introduction {
+    text-align: left;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .ascii-portrait {
+    max-width: 340px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    transition: none;
+  }
+}

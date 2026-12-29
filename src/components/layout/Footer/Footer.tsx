@@ -10,11 +10,11 @@ import {
 
 import styles from "./Footer.module.css";
 
-import layer1 from "../../assets/Layer1Footer.png";
-import layer2 from "../../assets/Layer2Footer.png";
-import layer3 from "../../assets/Layer3Footer.png";
-import layer4 from "../../assets/Layer4Footer.png";
-import logo from "../../assets/logo.png";
+import layer1 from "../../../assets/Layer1Footer.png";
+import layer2 from "../../../assets/Layer2Footer.png";
+import layer3 from "../../../assets/Layer3Footer.png";
+import layer4 from "../../../assets/Layer4Footer.png";
+import logo from "../../../assets/logo.png";
 
 const siteLinks = [
   { label: "About", to: "/about" },
@@ -29,10 +29,10 @@ export default function Footer() {
     <footer className={styles.footer}>
       {/* Keep the four hills aligned */}
       <div className={styles.landscape} aria-hidden="true">
-        <img src={layer1} className={styles.layer1} alt="" />
-        <img src={layer2} className={styles.layer2} alt="" />
-        <img src={layer3} className={styles.layer3} alt="" />
-        <img src={layer4} className={styles.layer4} alt="" />
+        <img src={layer1} width={3000} height={1200} alt="" />
+        <img src={layer2} width={3000} height={1200} alt="" />
+        <img src={layer3} width={3000} height={1200} alt="" />
+        <img src={layer4} width={3000} height={1200} alt="" />
       </div>
 
       <div className={styles.content}>
@@ -40,13 +40,8 @@ export default function Footer() {
           {/* Brand */}
           <div className={styles.brand}>
             <Link to="/" aria-label="Home">
-              <img src={logo} alt="Mari Hirota" />
+              <img src={logo} width={1024} height={1024} alt="Mari Hirota" />
             </Link>
-            <p>
-              Creative coding, illustrations,
-              <br />
-              and little things for the web.
-            </p>
           </div>
 
           {/* Navigation */}
@@ -62,11 +57,11 @@ export default function Footer() {
           </nav>
 
           {/* Social media icons */}
-          <div className={styles.socialSection}>
+          <div id="contact" tabIndex={-1} className={styles.socialSection}>
             <h2>Find me</h2>
             <div className={styles.socialIcons}>
               <a
-                href="https://instagram.com/"
+                href="https://www.instagram.com/lallalamari/"
                 aria-label="Instagram"
                 title="Instagram"
                 target="_blank"
@@ -76,7 +71,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://github.com/"
+                href="https://github.com/lallalamin"
                 aria-label="GitHub"
                 title="GitHub"
                 target="_blank"
@@ -86,7 +81,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://linkedin.com/"
+                href="https://www.linkedin.com/in/mari-hirota/"
                 aria-label="LinkedIn"
                 title="LinkedIn"
                 target="_blank"
@@ -96,7 +91,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://youtube.com/"
+                href="https://www.youtube.com/@lallalamari"
                 aria-label="YouTube"
                 title="YouTube"
                 target="_blank"
@@ -106,7 +101,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:your-email@example.com"
+                href="mailto:lallalamari97@gmail.com"
                 aria-label="Email"
                 title="Email"
               >
@@ -127,7 +122,9 @@ export default function Footer() {
             onClick={() =>
               window.scrollTo({
                 top: 0,
-                behavior: "smooth",
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
               })
             }
           >

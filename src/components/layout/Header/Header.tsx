@@ -1,16 +1,16 @@
 import styles from "./Header.module.css";
-import logo from "../../assets/logo.png";
-import borderPattern from "../../assets/header-border.png";
+import logo from "../../../assets/logo.png";
+import borderPattern from "../../../assets/header-border.png";
 import { Mail } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const navItems = [
     { label: "Home", to: "/" },
     { label: "About", to: "/about" },
-    { label: "Project", to: "/projects" },
+    { label: "Projects", to: "/projects" },
     { label: "Art", to: "/art" },
     { label: "Blog", to: "/blog" },
-    { label: "Document", to: "/documentation" },
+    { label: "Docs", to: "/documentation" },
 ];
 
 export default function Header() {
@@ -18,7 +18,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.topBar}>
         <a href="/" className={styles.logoLink} aria-label="Mari Hirota Home">
-          <img src={logo} alt="Mari Hirota logo" className={styles.logo} />
+          <img src={logo} alt="Mari Hirota logo" width={1024} height={1024} fetchPriority="high" />
         </a>
 
         <nav className={styles.nav} aria-label="Main navigation">
@@ -37,7 +37,7 @@ export default function Header() {
                 {({ isActive }) => (
                     <>
                     {isActive && (
-                        <span className={styles.activeFlower}>
+                        <span aria-hidden="true" className={styles.activeFlower}>
                         ✿
                         </span>
                     )}
@@ -57,11 +57,11 @@ export default function Header() {
         </a>
       </div>
 
-      <div
+      {/* <div
         className={styles.patternStrip}
         style={{ backgroundImage: `url(${borderPattern})` }}
         aria-hidden="true"
-      />
+      /> */}
     </header>
   );
 }

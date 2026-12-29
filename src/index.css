@@ -1,42 +1,68 @@
-/* Global reset */
-*,
-*::before,
-*::after {
+﻿@import "./styles/variables.css";
+
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-}
-
 body {
-  min-width: 320px;
-  min-height: 100vh;
-
-  font-family:
-    "Trebuchet MS",
-    "Segoe UI",
-    Arial,
-    sans-serif;
-
+  margin: 0;
+  font: var(--body)/1.5 var(--font-body);
+  color: var(--ink);
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
 
 #root {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;
 }
 
-button,
-input,
-textarea {
+main {
+  flex: 1;
+  width: var(--content-width);
+  margin-inline: auto;
+  padding-block: var(--space-lg);
+}
+
+h1, h2 {
+  margin: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--title);
+}
+
+button, input, textarea {
   font: inherit;
 }
 
 img {
+  display: block;
   max-width: 100%;
+  height: auto;
+}
+
+a, button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.skipLink {
+  position: absolute;
+  z-index: 1;
+  padding: var(--space-xs);
+  background: var(--paper);
+  color: inherit;
+}
+
+.skipLink:not(:focus) {
+  transform: translateY(-110%);
 }

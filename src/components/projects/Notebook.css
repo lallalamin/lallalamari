@@ -1,0 +1,198 @@
+/* =========================
+   NOTEBOOK LAYOUT
+========================= */
+
+.notebook-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.notebook-scene {
+  width: 100%;
+  max-width: min(1000px, 110svh);
+  perspective: 1800px;
+}
+
+.notebook {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4;
+  transform-style: preserve-3d;
+}
+
+/* =========================
+   NOTEBOOK PAGES
+========================= */
+
+.notebook-left-page,
+.notebook-right-page,
+.notebook-cover {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+}
+
+.notebook-left-page {
+  left: 0;
+}
+
+.notebook-right-page {
+  left: 50%;
+}
+
+.notebook-left-page,
+.notebook-right-page {
+  overflow: hidden;
+}
+
+.notebook-left-page img,
+.notebook-right-page img,
+.notebook-cover-back img {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+}
+
+.notebook-right-page img {
+  transform: translateX(-50%);
+}
+
+/* =========================
+   NOTEBOOK COVER
+========================= */
+
+.notebook-cover {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+/* Front and back surfaces */
+
+.notebook-cover-front,
+.notebook-cover-back {
+  position: absolute;
+  inset: 0;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Front cover */
+
+.notebook-cover-front {
+  overflow: visible;
+}
+
+.notebook-cover-front img {
+  position: absolute;
+  display: block;
+
+  width: 118%;
+  height: 114%;
+  max-width: none;
+
+  left: -9%;
+  top: -7%;
+
+  object-fit: fill;
+}
+
+/* Back of the cover */
+
+.notebook-cover-back {
+  overflow: hidden;
+  transform: rotateY(180deg);
+}
+
+/* =========================
+   MOBILE & ACCESSIBILITY
+========================= */
+
+@media (max-width: 768px),
+       (prefers-reduced-motion: reduce) {
+  .notebook-section {
+    min-height: auto;
+    padding: 48px 16px;
+  }
+
+  .notebook-cover {
+    display: none;
+  }
+}
+
+/* =========================
+   NOTEBOOK PROJECT CONTENT
+========================= */
+
+.notebook-projects-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.notebook-explore {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .notebook-section {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 32px 16px;
+    overflow: visible;
+  }
+
+  .notebook-scene {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    perspective: none;
+  }
+
+  .notebook {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    transform: none;
+    transform-style: flat;
+  }
+
+  .notebook-left-page,
+  .notebook-right-page,
+  .notebook-cover {
+    display: none;
+  }
+
+  .notebook-projects-layer {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .notebook-explore {
+    position: relative;
+    margin-top: 24px;
+    opacity: 1;
+    visibility: visible;
+  }
+}

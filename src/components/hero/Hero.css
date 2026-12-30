@@ -11,13 +11,15 @@
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
-  gap: clamp(24px, 5vw, 80px);
+
+  gap: clamp(24px, 4vw, 80px);
 
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding: clamp(32px, 5vw, 80px)
-    clamp(24px, 7vw, 110px);
+
+  padding-block: clamp(24px, 5svh, 80px);
+  padding-inline: clamp(24px, 7vw, 110px);
 
   box-sizing: border-box;
 }
@@ -31,7 +33,7 @@
 
 .hero-greeting {
   margin: 0;
-  font-size: clamp(32px, 4.5vw, 72px);
+  font-size: clamp(2rem, min(5vw, 7svh), 4.5rem);
   font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.05em;
@@ -40,20 +42,63 @@
 
 .hero-name {
   margin: 0;
-  font-size: clamp(88px, 12vw, 190px);
+  font-size: clamp(5rem, min(12vw, 19svh), 11rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.075em;
 }
 
 .hero-role {
-  margin: 20px 0 0;
+  margin: clamp(10px, 2svh, 20px) 0 0;
+
   color: var(--hero-blue);
   font-family: monospace;
-  font-size: clamp(11px, 1.1vw, 16px);
+  font-size: clamp(11px, min(1.1vw, 1.8svh), 16px);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+/* =========================
+   MULTILINGUAL GREETING
+========================= */
+
+.hero-greeting {
+  min-height: 1.4em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.greeting-word {
+  display: inline-block;
+  position: relative;
+}
+
+.greeting-suffix {
+  white-space: nowrap;
+}
+
+.greeting-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  margin-left: 3px;
+  background: var(--hero-blue);
+  vertical-align: baseline;
+
+  animation: cursor-blink 0.8s step-end infinite;
+}
+
+@media (max-width: 768px) {
+  .hero-greeting {
+    font-size: clamp(24px, 7vw, 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting-cursor {
+    display: none;
+  }
 }
 
 /* =========================
@@ -130,16 +175,16 @@
 ========================= */
 
 .code-introduction {
-  margin: 24px 0;
+  margin: clamp(12px, 2.5svh, 24px) 0;
   padding: 0;
-  min-height: 8.25em;
+  min-height: 7.75em;
 
   background: transparent;
   border: none;
 
   font-family: "IBM Plex Mono", monospace;
-  font-size: clamp(12px, 1.3vw, 17px);
-  line-height: 1.65;
+  font-size: clamp(12px, min(1.3vw, 2svh), 17px);
+  line-height: 1.55;
   white-space: pre;
 }
 
@@ -243,7 +288,8 @@
 .ascii-portrait {
   position: relative;
   width: 100%;
-  max-width: 500px;
+  max-width: clamp(280px, 55svh, 500px);
+
   margin-inline: auto;
   isolation: isolate;
   overflow: visible;
@@ -316,70 +362,122 @@
   }
 }
 
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 1024px) {
-  .portfolio-hero {
-    gap: 24px;
-    padding: 40px 32px;
-  }
-
-  .hero-name {
-    font-size: clamp(80px, 13vw, 140px);
-  }
-}
 
 /* =========================
-   MOBILE
+   MOBILE LAYOUT
 ========================= */
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
   .portfolio-hero {
-    grid-template-columns: 1fr;
-    padding: 40px 24px;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-height: auto;
+
+    padding: 32px 20px;
     gap: 32px;
+
+    align-items: center;
+    justify-items: center;
   }
 
   .hero-content {
+    width: 100%;
+    min-width: 0;
     align-items: center;
     text-align: center;
   }
 
   .hero-greeting {
-    font-size: 40px;
+    font-size: clamp(28px, 9vw, 42px);
   }
 
   .hero-name {
-    font-size: clamp(90px, 24vw, 150px);
+    font-size: clamp(72px, 25vw, 140px);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .spotlight-text {
+    white-space: nowrap;
+  }
+
+  .spotlight-outline {
+    -webkit-text-stroke: 1.5px var(--hero-burgundy);
   }
 
   .hero-role {
+    margin-top: 16px;
     font-size: 11px;
     line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-align: center;
   }
 
   .code-introduction {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0;
+    min-height: 8em;
     text-align: left;
   }
 
   .hero-actions {
+    width: 100%;
     justify-content: center;
-  }
-
-  .ascii-portrait {
-    max-width: 340px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .typing-cursor {
-    animation: none;
+    gap: 10px;
   }
 
   .hero-primary,
   .hero-secondary {
-    transition: none;
+    font-size: 12px;
+    padding: 11px 16px;
+    white-space: nowrap;
+  }
+
+  .hero-portrait {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ascii-portrait {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .ascii-caption {
+    font-size: 10px;
+    margin-top: 8px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+
+  .ascii-glow {
+    width: 160px;
+    height: 160px;
   }
 }
+
+/* Extra small phones */
+
+@media screen and (max-width: 360px) {
+  .portfolio-hero {
+    padding-inline: 16px;
+    gap: 24px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    width: 100%;
+    max-width: 240px;
+    box-sizing: border-box;
+  }
+
+  .ascii-portrait {
+    max-width: 280px;
+  }
+}
+

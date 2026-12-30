@@ -1,0 +1,627 @@
+/* =========================
+   JOURNAL SPREAD
+========================= */
+
+.journal-spread {
+  --journal-primary: #84283f;
+  --journal-blue: #336b93;
+  --journal-green: #506b3c;
+  --journal-text: #51463d;
+
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  font-family: inherit;
+  color: var(--journal-text);
+  text-align: left;
+
+  container-type: inline-size;
+}
+
+/* =========================
+   JOURNAL PAGES
+========================= */
+
+.journal-page {
+  position: relative;
+  min-width: 0;
+  padding: 12% 10%;
+  box-sizing: border-box;
+}
+
+.journal-left {
+  padding-left: 18%;
+  padding-right: 8%;
+}
+
+.journal-right {
+  padding-left: 8%;
+  padding-right: 15%;
+}
+
+/* =========================
+   JOURNAL HEADING
+========================= */
+
+.journal-page-header {
+  height: 8cqw;
+}
+
+.journal-heading {
+  margin: 0;
+
+  font-family: inherit;
+  font-size: 3.4cqw;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+
+  color: var(--journal-primary);
+}
+
+.journal-subheading {
+  margin: 0.8cqw 0 0;
+
+  font-family: inherit;
+  font-size: 1.3cqw;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: #754657;
+}
+
+/* =========================
+   PROJECT LAYOUT
+========================= */
+
+.journal-entries {
+  display: grid;
+  grid-template-rows: repeat(2, 24.5cqw);
+}
+
+.journal-project {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: 10%;
+
+  min-width: 0;
+}
+
+/* =========================
+   PROJECT TYPOGRAPHY
+========================= */
+
+.journal-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  text-align: left;
+}
+
+/* Project number and category */
+
+.journal-project-number {
+  display: block;
+  margin-bottom: 0.8cqw;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.95cqw;
+  font-weight: 400;
+
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+
+  color: var(--journal-blue);
+}
+
+/* Project title */
+
+.journal-description h3 {
+  margin: 0 0 0.6cqw;
+
+  font-family: inherit;
+  font-size: 2.35cqw;
+  font-weight: 500;
+
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+
+  color: var(--journal-primary);
+}
+
+/* Project description */
+
+.journal-description p {
+  margin: 0;
+
+  font-family: inherit;
+  font-size: 1.4cqw;
+  font-weight: 400;
+  line-height: 1.6;
+
+  color: var(--journal-text);
+}
+
+/* Technology stack */
+
+.journal-description small {
+  display: block;
+  margin-top: 1.2cqw;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.95cqw;
+  font-weight: 400;
+
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  color: var(--journal-green);
+}
+
+/* =========================
+   POLAROID PHOTOS
+========================= */
+
+.polaroid {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 5%;
+
+  box-sizing: border-box;
+  background: #fffefa;
+
+  box-shadow: 2px 4px 8px #493c3026;
+
+  transform: rotate(-4deg);
+
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.polaroid img {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+}
+
+.polaroid figcaption {
+  padding: 6% 0 2%;
+
+  font-family: inherit;
+  font-size: 1.1cqw;
+  font-weight: 400;
+  font-style: italic;
+
+  line-height: 1.3;
+  text-align: center;
+
+  color: #82736a;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.05);
+
+  box-shadow: 3px 6px 14px #493c3026;
+
+  z-index: 3;
+}
+
+/* =========================
+   WASHI TAPE
+========================= */
+
+.washi-tape {
+  position: absolute;
+  z-index: 2;
+
+  top: -7%;
+  left: 25%;
+
+  width: 50%;
+  height: 15%;
+
+  opacity: 0.85;
+
+  transform: rotate(4deg);
+
+  background: #e9d38e;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    97% 20%,
+    100% 40%,
+    97% 60%,
+    100% 80%,
+    98% 100%,
+    0 100%,
+    3% 80%,
+    0 60%,
+    3% 40%,
+    0 20%
+  );
+}
+
+/* Blue striped tape */
+
+.tape-blue .washi-tape {
+  background: repeating-linear-gradient(
+    45deg,
+    #a9c3df 0 6px,
+    #dce8f4 6px 9px
+  );
+}
+
+/* Pink polka dot tape */
+
+.tape-pink .washi-tape {
+  background-color: #dfb4ca;
+
+  background-image: radial-gradient(
+    #fff5fa 20%,
+    transparent 22%
+  );
+
+  background-size: 9px 9px;
+}
+
+/* Green gingham tape */
+
+.tape-green .washi-tape {
+  background-color: #a9bf90;
+
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 5px,
+      #ffffff44 5px 9px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 5px,
+      #ffffff44 5px 9px
+    );
+}
+
+/* Yellow tape */
+
+.tape-yellow .washi-tape {
+  background: #e9d38e;
+}
+
+/* =========================
+   OVERLAPPING PHOTOS
+========================= */
+
+.photo-stack {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.photo-stack > .polaroid:not(.photo-secondary) {
+  z-index: 2;
+}
+
+.photo-secondary {
+  position: absolute;
+  inset: 0;
+
+  transform: translate(4%, 3%) rotate(3deg);
+
+  z-index: 1;
+}
+
+.photo-secondary .washi-tape {
+  display: none;
+}
+
+/* =========================
+   INDIVIDUAL ARRANGEMENTS
+========================= */
+
+/* MariLink */
+
+.marilink-entry {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.85fr);
+}
+
+.marilink-entry .polaroid {
+  transform: rotate(6deg);
+}
+
+.marilink-entry .polaroid:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.marilink-entry img {
+  aspect-ratio: 3 / 4;
+  object-position: top;
+}
+
+/* Huss Huss Huss */
+
+.huss-entry .polaroid {
+  transform: rotate(-3deg);
+}
+
+.huss-entry .polaroid:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+/* =========================
+   JOURNAL STICKERS
+========================= */
+
+.journal-sticker {
+  position: absolute;
+
+  font-size: 4cqw;
+  line-height: 1;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.sticker-heart {
+  bottom: 6%;
+  left: 10%;
+
+  color: var(--journal-primary);
+
+  transform: rotate(-15deg);
+}
+
+.sticker-flower {
+  bottom: 5%;
+  right: 8%;
+
+  color: #aa91cb;
+
+  transform: rotate(15deg);
+}
+
+/* =========================
+   EXPLORE BUTTON
+========================= */
+
+.journal-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 24px;
+
+  border-radius: 999px;
+  border: 1px solid var(--journal-primary, #84283f);
+
+  background: #84283f;
+  color: white;
+
+  font-family: inherit;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.journal-explore:hover {
+  background-color: #702035;
+  transform: translateY(-2px);
+}
+
+.journal-explore:focus-visible {
+  outline: 2px solid #336b93;
+  outline-offset: 4px;
+}
+
+/* =========================
+   MOBILE JOURNAL
+========================= */
+
+@media (max-width: 768px) {
+  .notebook {
+    aspect-ratio: auto;
+  }
+
+  .notebook-left-page,
+  .notebook-right-page,
+  .notebook-cover {
+    display: none;
+  }
+
+  .notebook-projects-layer {
+    position: relative;
+    inset: auto;
+  }
+
+  .journal-spread {
+    position: relative;
+    inset: auto;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    width: 100%;
+    height: auto;
+
+    gap: 24px;
+  }
+
+  .journal-page {
+    width: 100%;
+    height: auto;
+
+    padding: 28px 24px 48px;
+
+    background-color: #f8f4e8;
+
+    background-image: radial-gradient(
+      #b9b09d 0.7px,
+      transparent 0.7px
+    );
+
+    background-size: 12px 12px;
+
+    border-radius: 8px;
+    box-shadow: 2px 3px 8px #00000015;
+  }
+
+  .journal-page-header {
+    height: auto;
+  }
+
+  .journal-header-spacer {
+    display: none;
+  }
+
+  .journal-heading {
+    font-size: 30px;
+  }
+
+  .journal-subheading {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .journal-entries {
+    grid-template-rows: auto auto;
+
+    gap: 40px;
+    margin-top: 28px;
+  }
+
+  .journal-project {
+    gap: 20px;
+  }
+
+  .journal-project-number {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+
+  .journal-description h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+
+  .journal-description p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .journal-description small {
+    margin-top: 12px;
+    font-size: 10px;
+  }
+
+  .polaroid figcaption {
+    font-size: 12px;
+  }
+
+  .journal-sticker {
+    bottom: 10px;
+    font-size: 24px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE DEVICES
+========================= */
+
+@media (max-width: 420px) {
+  .journal-page {
+    padding: 24px 20px 48px;
+  }
+
+  .journal-project,
+  .marilink-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .journal-project > :is(.photo-stack, .polaroid) {
+    grid-row: 1;
+
+    width: 70%;
+
+    justify-self: center;
+  }
+
+  .journal-description {
+    width: 100%;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .journal-entries {
+    gap: 40px;
+  }
+
+  .journal-heading {
+    font-size: 28px;
+  }
+
+  .journal-description h3 {
+    font-size: 22px;
+  }
+
+  .journal-description p {
+    font-size: 14px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid,
+  .journal-explore {
+    transition: none;
+  }
+
+  .polaroid:hover {
+    transform: rotate(-4deg);
+  }
+
+  .photo-secondary:hover {
+    transform: translate(4%, 3%) rotate(3deg);
+  }
+
+  .marilink-entry .polaroid:hover {
+    transform: rotate(6deg);
+  }
+
+  .huss-entry .polaroid:hover {
+    transform: rotate(-3deg);
+  }
+
+  .journal-explore:hover {
+    transform: none;
+  }
+}

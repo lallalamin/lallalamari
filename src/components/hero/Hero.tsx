@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import AsciiPortrait from "./AsciiPortrait";
 import SpotlightText from "./SpotlightText";
 import CodeIntroduction from "./CodeIntroduction";
+import GreetingText from "./GreetingText";
 import "./Hero.css";
 
 export default function Hero() {
   return (
     <section className="portfolio-hero">
       <div className="hero-content">
-        <p className="hero-greeting">hello, i'm</p>
+        <GreetingText />
 
         <h1 className="hero-name">
           <SpotlightText text="mari." />

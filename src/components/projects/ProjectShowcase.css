@@ -1,0 +1,24 @@
+.project-showcase {
+  padding: 64px 0;
+  text-align: center;
+}
+
+.project-showcase-heading span {
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: #4385b3;
+}
+
+.project-showcase-heading h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: #84283f;
+  margin: 16px 0;
+}
+
+.project-showcase-heading p {
+  color: #84283f;
+  opacity: 0.75;
+}

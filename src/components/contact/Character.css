@@ -1,0 +1,222 @@
+
+.contact-character {
+  position: absolute;
+  bottom: 100%;
+  right: 8%;
+
+  width: 23%;
+  max-width: 180px;
+
+  transform: translateY(28%);
+  z-index: 5;
+}
+
+/* Character button */
+
+.character-button {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: grab;
+  transform-origin: center bottom;
+
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.character-button:active {
+  cursor: grabbing;
+}
+
+.character-button:focus-visible {
+  outline: 2px dashed #9b79bd;
+  outline-offset: 6px;
+  border-radius: 20px;
+}
+
+/* Expression images */
+
+.character-image {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.character-normal {
+  opacity: 0;
+}
+
+.character-excited {
+  transform: scale(0.83);
+}
+
+.character-happy,
+.character-excited {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  opacity: 0;
+}
+
+/* Expression switching */
+
+.expression-normal .character-normal {
+  opacity: 1;
+}
+
+.expression-happy .character-happy {
+  opacity: 1;
+}
+
+.expression-excited .character-excited {
+  opacity: 1;
+}
+
+/* Happy bounce */
+
+.character-button.is-bouncing {
+  animation: character-bounce 0.65s ease;
+}
+
+@keyframes character-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  25% {
+    transform: translateY(-12px) scale(0.96, 1.05);
+  }
+
+  50% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+
+  75% {
+    transform: translateY(-5px) scale(1);
+  }
+}
+
+/* Excited reaction */
+
+.character-button.is-excited:not(.is-bouncing) {
+  animation: character-excited 0.6s ease;
+}
+
+@keyframes character-excited {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: translateY(-6px) rotate(-5deg);
+  }
+
+  60% {
+    transform: translateY(-3px) rotate(5deg);
+  }
+}
+
+/* Floating hearts */
+
+.character-hearts {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  z-index: 6;
+}
+
+.character-heart {
+  position: absolute;
+  top: 25%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  line-height: 1;
+  pointer-events: none;
+
+  filter: drop-shadow(0 2px 3px #e8a4c025);
+
+  animation:
+    character-heart-float
+    var(--heart-duration)
+    ease-out forwards;
+}
+
+.character-heart svg {
+  display: block;
+  overflow: visible;
+}
+
+@keyframes character-heart-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(0, -12px) scale(1.1);
+  }
+
+  35% {
+    opacity: 0.65;
+    transform:
+      translate(calc(var(--heart-drift) * 0.3), -40px)
+      rotate(calc(var(--heart-rotation) * 0.5))
+      scale(1);
+  }
+
+  70% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(var(--heart-drift), -130px)
+      rotate(var(--heart-rotation))
+      scale(0.7);
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .character-button.is-bouncing,
+  .character-button.is-excited {
+    animation: none;
+  }
+
+  .character-heart {
+    animation: character-heart-static 0.8s linear forwards;
+  }
+}
+
+@keyframes character-heart-static {
+  0%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

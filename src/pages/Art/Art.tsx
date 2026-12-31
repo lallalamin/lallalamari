@@ -1,3 +1,8 @@
 export default function Art() {
-  return <h1>Art</h1>;
+  return (
+    <section style={{ textAlign: "center" }}>
+      <h1>Art</h1>
+      <p>Coming soon</p>
+    </section>
+  );
 }
